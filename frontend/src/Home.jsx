@@ -21,6 +21,7 @@ const Home = () => {
       )}
       <div className='floor'>
         <h3>Restaurant Hall Layout</h3>
+        <button className='performance-button'>Performance</button>
         {rows.map((rowIds, rowIndex) => (
           <div className='floor-row' key={rowIndex}>
             {rowIds.map((tableId) => (

@@ -17,7 +17,15 @@ const Liveupdates = ({ tableId: tableIdProp, chairId: chairIdProp }) => {
             <p>Chair: {chairId}</p>
           </>
         ) : tableId ? (
-          <p>Table: {tableId}</p>
+          <>
+            <p>Table: {tableId}</p>
+            <div className='liveupdates-more'>
+            <h3>Orderd items:{}</h3>
+            <h3>Total price:{}</h3>
+            <h3>Estimated time to finish:{}</h3>
+            </div>
+            
+          </>
         ) : (
           <p>No table selected.</p>
         )}
