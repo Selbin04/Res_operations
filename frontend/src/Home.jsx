@@ -1,17 +1,26 @@
 import React from 'react'
 import Tableset from './Tableset.jsx'
+import './Home.css'
+
 const Home = () => {
+  const rows = [
+    [1, 2, 3, 4, 5, 7],
+    [8, 9, 10, 11, 12, 13],
+  ]
+
   return (
     <div className='floor'>
-
-        <Tableset tableId={1} x={50} y={50} />
-        <Tableset tableId={2} x={300} y={50} />
-        <Tableset tableId={3} x={550} y={50} />
-        <Tableset tableId={4} x={800} y={50} />
-        <Tableset tableId={5} x={1050} y={50} />
-         <Tableset tableId={7} x={1300} y={50} />
-        
-
+        <h3>Restaurant Hall Layout</h3>
+      {rows.map((rowIds, rowIndex) => (
+        <div className='floor-row' key={rowIndex}>
+          {rowIds.map((tableId) => (
+            <div className='floor-cell' key={tableId}>
+              <h3>Table :{tableId}</h3>
+              <Tableset tableId={tableId} />
+            </div>
+          ))}
+        </div>
+      ))}
     </div>
   )
 }

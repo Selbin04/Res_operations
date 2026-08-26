@@ -1,0 +1,47 @@
+.floor {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 30px;
+  
+}
+.floor h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-h);
+}
+
+.floor-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.floor-row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.floor-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: left;
+  gap: 4px;
+  padding-left: 40px;
+}
+
+.floor-cell h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text-h);
+}
+
+.floor-cell:not(:last-child) {
+  border-right: 1px solid var(--border);
+}

@@ -1,58 +1,72 @@
 .table-set {
-    position: absolute;
-    width: 180px;
-    height: 180px;
-  }
-  
-  /* Table */
-  .table {
-    position: absolute;
-    width: 100px;
-    height: 100px;
-  
-    left: 40px;
-    top: 40px;
-  
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  
-  /* All chairs */
-  .chair {
-    position: absolute;
-    width: 40px;
-    height: 40px;
-  
-    cursor: pointer;
-    transition: transform 0.2s;
-  }
-  
-  /* Chair at top */
-  .chair-top {
-    left: 70px;
-    top: 0;
-  }
-  
-  /* Chair at bottom */
-  .chair-bottom {
-    left: 70px;
-    bottom: 0;
-  }
-  
-  /* Chair at left */
-  .chair-left {
-    left: 0;
-    top: 70px;
-  }
-  
-  /* Chair at right */
-  .chair-right {
-    right: 0;
-    top: 70px;
-  }
-  
-  /* Hover effect */
-  .table:hover,
-  .chair:hover {
-    transform: scale(1.1);
-  }
+  position: relative;
+  width: 100%;
+  max-width: 180px;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+
+.table {
+  position: absolute;
+  width: 55.56%;
+  height: 55.56%;
+  left: 22.22%;
+  top: 22.22%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+
+.chair {
+  position: absolute;
+  width: 22.22%;
+  height: 22.22%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+
+.chair-top {
+  left: 38.89%;
+  top: 0;
+}
+
+
+.chair-bottom {
+  left: 38.89%;
+  bottom: 0;
+  transform: rotate(-180deg);
+}
+
+
+.chair-left {
+  left: 0;
+  top: 38.89%;
+  transform: rotate(-90deg);
+}
+
+
+.chair-right {
+  right: 0;
+  top: 38.89%;
+  transform: rotate(90deg);
+}
+
+
+.table:hover,
+.chair:hover {
+  transform: scale(1.1);
+}
+
+.chair-left:hover {
+  transform: rotate(-90deg) scale(1.1);
+}
+
+.chair-right:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+
+.chair-bottom:hover {
+  transform: rotate(-180deg) scale(1.1);
+}

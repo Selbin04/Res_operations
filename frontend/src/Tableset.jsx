@@ -4,7 +4,7 @@ import './Tableset.css'
 import table from './assets/table.png'
 import chair from './assets/chair.png'
 
-const Tableset = ({ tableId, x, y }) => {
+const Tableset = ({ tableId }) => {
   const navigate = useNavigate()
 
   const openTable = () => {
@@ -16,13 +16,7 @@ const Tableset = ({ tableId, x, y }) => {
   }
 
   return (
-    <div
-      className="table-set"
-      style={{
-        left: x,
-        top: y,
-      }}
-    >
+    <div className="table-set">
       <img
         src={table}
         className="table"
