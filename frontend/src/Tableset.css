@@ -1,0 +1,58 @@
+.table-set {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+  }
+  
+  /* Table */
+  .table {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+  
+    left: 40px;
+    top: 40px;
+  
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  /* All chairs */
+  .chair {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+  
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  /* Chair at top */
+  .chair-top {
+    left: 70px;
+    top: 0;
+  }
+  
+  /* Chair at bottom */
+  .chair-bottom {
+    left: 70px;
+    bottom: 0;
+  }
+  
+  /* Chair at left */
+  .chair-left {
+    left: 0;
+    top: 70px;
+  }
+  
+  /* Chair at right */
+  .chair-right {
+    right: 0;
+    top: 70px;
+  }
+  
+  /* Hover effect */
+  .table:hover,
+  .chair:hover {
+    transform: scale(1.1);
+  }
