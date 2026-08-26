@@ -1,0 +1,67 @@
+.waiterspage-chair-order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding-top: 50px;
+}
+
+.waiterspage-chair-order select,
+.waiterspage-chair-order input {
+  width: 40ch;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.waiterspage-chair-order-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.waiterspage-chair-order-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.waiterspage-chair-order-button {
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #000;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+.waiterspage-chair-order-button:hover {
+  background-color: #fff;
+  color: #000;
+  border: 1px solid #000;
+}
+.waiterspage-chair-order-button:active {
+  background-color: #000;
+  color: #fff;
+}
+.waiterspage-chair-order-button:focus {
+  outline: none;
+}
+
+.waiterspage-chair-order-success {
+  margin: 0;
+  color: #0a7a32;
+  font-weight: 500;
+}
+
+.waiterspage-chair-order-error {
+  margin: 0;
+  color: red;
+  font-weight: 500;
+}

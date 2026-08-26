@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Tableset from './Tableset.jsx'
 import './Home.css'
 
@@ -7,20 +7,35 @@ const Home = () => {
     [1, 2, 3, 4, 5, 7],
     [8, 9, 10, 11, 12, 13],
   ]
+  const [liveView, setLiveView] = useState(null)
 
   return (
-    <div className='floor'>
+    <div className='home-layout'>
+      {liveView && (
+        <button
+          type='button'
+          className='live-backdrop'
+          aria-label='Close live updates'
+          onClick={() => setLiveView(null)}
+        />
+      )}
+      <div className='floor'>
         <h3>Restaurant Hall Layout</h3>
-      {rows.map((rowIds, rowIndex) => (
-        <div className='floor-row' key={rowIndex}>
-          {rowIds.map((tableId) => (
-            <div className='floor-cell' key={tableId}>
-              <h3>Table :{tableId}</h3>
-              <Tableset tableId={tableId} />
-            </div>
-          ))}
-        </div>
-      ))}
+        {rows.map((rowIds, rowIndex) => (
+          <div className='floor-row' key={rowIndex}>
+            {rowIds.map((tableId) => (
+              <div className='floor-cell' key={tableId}>
+                <h3>Table :{tableId}</h3>
+                <Tableset
+                  tableId={tableId}
+                  liveView={liveView}
+                  onOccupiedClick={setLiveView}
+                />
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
