@@ -107,7 +107,6 @@ const Waiterspage = () => {
       <p>Table: {tableId}</p>
       <form className='waiterspage-chair-order' onSubmit={handleSubmit}>
         <label>Select chair:</label>
-          <label>Select items:</label>
           <input
             type='number'
             min='1'
@@ -115,6 +114,7 @@ const Waiterspage = () => {
             value={selectedChair}
             onChange={changeerror(4)}
           />
+           <label>Select items:</label>
           <select value={item} onChange={handleItemChange}>
             <option value=''>Select item</option>
             <option value='Tea'>Tea</option>

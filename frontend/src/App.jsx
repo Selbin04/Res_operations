@@ -7,6 +7,7 @@ import Liveupdate from './pages/Liveupdates.jsx';
 import Tablepage from './pages/Tablepage.jsx';
 import Chairpage from './pages/Chairpage.jsx';
 import { OccupiedProvider } from './OccupiedContext.jsx';
+import Performance from './pages/Performance.jsx';
 
 const App = () => {
   return (
@@ -14,6 +15,7 @@ const App = () => {
       <div>
         <Routes>
           <Route path='/' element={<Home />} />
+          <Route path="/performance" element={<Performance />} />
           <Route path="/liveupdate" element={<Liveupdate />} />
           <Route path="/liveupdate/table/:tableId" element={<Liveupdate />} />
           <Route path="/liveupdate/chair/:tableId/:chairId" element={<Liveupdate />} />
