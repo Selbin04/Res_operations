@@ -1,11 +1,11 @@
 import { Pool } from 'pg'
 
 const pool = new Pool({
-   host:localhost,
+   host:'localhost',
    port:5432,
-   user:postgres,
-   password:123456,
-   database:restaurant,
+   user:'postgres',
+   password:'selbin04',
+   database:'restaurant-db',
 })
 
 export default pool;
