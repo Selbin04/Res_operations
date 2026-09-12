@@ -1,14 +1,11 @@
 import React, { useRef, useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import './Waiterspage.css'
-import { useOccupied } from '../OccupiedContext.jsx'
 import axios from 'axios'
-import { useNavigate } from 'react-router-dom'
 
 const Waiterspage = () => {
   const { tableId, chairId } = useParams()
   const navigate = useNavigate()
-  const { occupyChair } = useOccupied()
   const [items, setItems] = useState([])
   const [item, setItem] = useState('')
   const [quantity, setQuantity] = useState(1)
@@ -28,10 +25,18 @@ const Waiterspage = () => {
       })
   }, [])
 
-
   const selectedRow = items.find((row) => row.item === item)
   const unitPrice = Number(selectedRow?.price ?? 0)
   const totalPrice = item ? unitPrice * quantity : 0
+
+  const pushOrder = () =>
+    axios.post('http://localhost:3001/api/orders', {
+      tableId,
+      chairId: chairId || selectedChair,
+      item,
+      quantity,
+      totalPrice,
+    })
 
   const resetFields = () => {
     setItem('')
@@ -55,21 +60,23 @@ const Waiterspage = () => {
     setItem(e.target.value)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
- 
+
     if (!item) {
       showMessage('select any item', 'error')
       return
     }
-    console.log({ item, quantity, totalPrice })
-    resetFields()
-    occupyChair(tableId, chairId || selectedChair)
-    showMessage('order succesfull', 'success')
-    if (chairId) {
-      navigate(`/`);
+
+    try {
+      await pushOrder()
+      resetFields()
+      showMessage('order succesfull', 'success')
+      navigate('/')
+    } catch (error) {
+      console.error('Error pushing order:', error)
+      showMessage('order failed', 'error')
     }
-    
   }
 
   const changeerror = (max) => (e) => {

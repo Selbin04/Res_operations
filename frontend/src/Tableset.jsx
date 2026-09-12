@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import './Tableset.css'
 import table from './assets/table.png'
 import chair from './assets/chair.png'
-import { useOccupied } from './OccupiedContext.jsx'
 import Liveupdates from './pages/Liveupdates.jsx'
 
 const TABLE_MESSAGE = 'Click here to order one or more chairs'
@@ -19,15 +19,48 @@ const chairs = [
 
 const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
   const navigate = useNavigate()
-  const { isChairOccupied } = useOccupied()
-  const tableOccupied = chairs.every(({ id }) => isChairOccupied(tableId, id))
+  const [occupiedChairs, setOccupiedChairs] = useState([])
+
+  const loadOccupied = () => {
+    axios
+      .get('http://localhost:3001/api/orders/occupied-chairs')
+      .then((response) => {
+        setOccupiedChairs(Array.isArray(response.data) ? response.data : [])
+      })
+      .catch((error) => {
+        console.error(error)
+      })
+  }
+
+  useEffect(() => {
+    loadOccupied()
+    const timer = setInterval(loadOccupied, 15 * 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const isOccupiedFromDb = (chairId) =>
+    occupiedChairs.some(
+      (row) =>
+        String(row.table_id) === String(tableId) &&
+        String(row.chair_id) === String(chairId)
+    )
+
+  const tableOccupied = chairs.every(({ id }) => isOccupiedFromDb(id))
+
   const panelOpen =
-    liveView &&
-    String(liveView.tableId) === String(tableId)
+    liveView && String(liveView.tableId) === String(tableId)
   const panelChair = chairs.find(({ id }) => id === liveView?.chairId)
   const panelClass = panelChair
     ? `live-panel live-panel-${panelChair.className}`
     : 'live-panel live-panel-table'
+
+  const liveOrders = panelOpen
+    ? occupiedChairs.filter((row) => {
+        if (String(row.table_id) !== String(liveView.tableId)) return false
+        if (liveView.chairId == null) return true
+        return String(row.chair_id) === String(liveView.chairId)
+      })
+    : []
 
   const openTable = () => {
     if (tableOccupied) {
@@ -38,7 +71,7 @@ const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
   }
 
   const openChair = (chairId) => {
-    if (isChairOccupied(tableId, chairId)) {
+    if (isOccupiedFromDb(chairId)) {
       onOccupiedClick({ tableId, chairId })
       return
     }
@@ -60,7 +93,7 @@ const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
       </button>
 
       {chairs.map(({ id, className }) => {
-        const occupied = isChairOccupied(tableId, id)
+        const occupied = isOccupiedFromDb(id)
         return (
           <button
             key={id}
@@ -78,11 +111,12 @@ const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
       })}
 
       {panelOpen && (
-        <div
-          className={panelClass}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <Liveupdates tableId={liveView.tableId} chairId={liveView.chairId} />
+        <div className={panelClass} onClick={(e) => e.stopPropagation()}>
+          <Liveupdates
+            tableId={liveView.tableId}
+            chairId={liveView.chairId}
+            orders={liveOrders}
+          />
         </div>
       )}
     </div>
