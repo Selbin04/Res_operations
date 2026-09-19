@@ -9,6 +9,7 @@ import { OccupiedProvider } from './OccupiedContext.jsx';
 import { AuthProvider } from './AuthContext.jsx';
 import Performance from './pages/Performance.jsx';
 import Login from './Login.jsx';  
+import Register from './Register.jsx';
 const App = () => {
   return (
     <AuthProvider>
@@ -72,7 +73,8 @@ const App = () => {
                 </Loginroute>
               }
             />
-            <Route path="/login" element={<Login />} />
+            
+            <Route path="/register" element={<Register />} />
           </Routes>
         </div>
       </OccupiedProvider>

@@ -2,23 +2,38 @@ import React, { useContext } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AuthContext } from './AuthContext.jsx'
 import './login.css'
+import axios from 'axios'
 
 const Login = () => {
   const { setUser } = useContext(AuthContext)
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setUser(true)
-    navigate('/')
+    const username = e.target.username.value
+    const password = e.target.password.value
+
+    try {
+      const res = await axios.post('http://localhost:3001/api/users/login', {
+        username,
+        password,
+      })
+
+      if (res.data.success) {
+        setUser(res.data.user)
+        navigate('/')
+      } else {
+        alert(res.data.message || 'Invalid username or password')
+      }
+    } catch (err) {
+      alert(err.response?.data?.message || 'Login failed. Is the backend running?')
+    }
   }
 
   return (
     <div className="login-page">
       <div className="login-atmosphere" aria-hidden="true" />
       <main className="login-panel">
-      
-        
         <p className="login-subtitle">
           Access the floor layout, orders, and live table updates.
         </p>

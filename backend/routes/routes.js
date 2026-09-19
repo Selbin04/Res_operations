@@ -12,7 +12,7 @@ router.use('/orders', ordersRoutes)
 router.use('/users', usersRoutes)
 router.use('/performance', performanceRoutes)
 
-// Free chairs after estimated finish + 5 minutes (check every 60s)
+
 setInterval(async () => {
   try {
     await pool.query(`
