@@ -35,8 +35,13 @@ const StaffList = () => {
   }
 
   const handleReport = (user) => {
- // Wire this to a report page/API when ready
+    // Wire this to a report page/API when ready
     console.log('Report staff:', user)
+  }
+
+  const handleMessage = (user) => {
+    // Wire this to messaging when ready
+    console.log('Message staff:', user)
   }
 
   const handleRemove = async (user) => {
@@ -108,13 +113,22 @@ const StaffList = () => {
                     </td>
                     <td>
                       <div className="stafflist-actions">
-                        <button  type="button"
+                        <button
+                          type="button"
                           className="stafflist-report-btn"
                           onClick={() => handleReport(user)}
                         >
                           Report
                         </button>
-                        <button type="button"
+                        <button
+                          type="button"
+                          className="stafflist-message-btn"
+                          onClick={() => handleMessage(user)}
+                        >
+                          Message
+                        </button>
+                        <button
+                          type="button"
                           className="stafflist-remove-btn"
                           onClick={() => handleRemove(user)}
                         >

@@ -183,6 +183,28 @@
   top: 38.89%;
 }
 
+/* Tables 7 & 13 (right edge): open live panel to the left */
+.live-panel.live-panel-left.live-panel-table {
+  left: auto;
+  right: calc(22.22% + 55.56% + 8px);
+}
+
+.live-panel.live-panel-left.live-panel-chair-top,
+.live-panel.live-panel-left.live-panel-chair-bottom {
+  left: auto;
+  right: calc(38.89% + 22.22% + 8px);
+}
+
+.live-panel.live-panel-left.live-panel-chair-left {
+  left: auto;
+  right: calc(100% + 8px);
+}
+
+.live-panel.live-panel-left.live-panel-chair-right {
+  left: auto;
+  right: calc(22.22% + 8px);
+}
+
 @media (max-width: 720px) {
   .table-set {
     max-width: 150px;

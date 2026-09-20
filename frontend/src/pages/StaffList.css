@@ -195,6 +195,31 @@
   color: var(--bg);
 }
 
+.stafflist-message-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.stafflist-message-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.stafflist-message-btn:active {
+  background: var(--accent);
+  color: #fff;
+}
+
 .stafflist-empty,
 .stafflist-error {
   margin: 0 0 8px;
@@ -266,6 +291,7 @@
   }
 
   .stafflist-report-btn,
+  .stafflist-message-btn,
   .stafflist-remove-btn {
     width: 100%;
   }

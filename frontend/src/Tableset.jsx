@@ -50,9 +50,14 @@ const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
   const panelOpen =
     liveView && String(liveView.tableId) === String(tableId)
   const panelChair = chairs.find(({ id }) => id === liveView?.chairId)
-  const panelClass = panelChair
-    ? `live-panel live-panel-${panelChair.className}`
-    : 'live-panel live-panel-table'
+  const openLeft = String(tableId) === '7' || String(tableId) === '13'
+  const panelClass = [
+    'live-panel',
+    panelChair ? `live-panel-${panelChair.className}` : 'live-panel-table',
+    openLeft ? 'live-panel-left' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const liveOrders = panelOpen
     ? occupiedChairs.filter((row) => {

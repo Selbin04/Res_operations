@@ -41,7 +41,7 @@ const Home = () => {
           </div>
 
           <div className='home-actions'>
-            {(role === 'Owner' || role === 'Manager' || role === 'Admin') && (
+            {(role === 'Owner' || role === 'Manager' || role === 'Admin') ? (
               <>
                 <button className='performance-button' onClick={handlePerformance}>
                   Performance
@@ -50,6 +50,10 @@ const Home = () => {
                   Staff List
                 </button>
               </>
+            ) : (
+              <button type="button" className="message-button">
+                Message
+              </button>
             )}
             <button
               type='button'
@@ -61,20 +65,25 @@ const Home = () => {
           </div>
         </div>
 
-        {rows.map((rowIds, rowIndex) => (
-          <div className='floor-row' key={rowIndex}>
-            {rowIds.map((tableId) => (
-              <div className='floor-cell' key={tableId}>
-                <h3>Table :{tableId}</h3>
-                <Tableset
-                  tableId={tableId}
-                  liveView={liveView}
-                  onOccupiedClick={setLiveView}
-                />
-              </div>
-            ))}
-          </div>
-        ))}
+        <div className="hall-outline" aria-label="Restaurant hall with entrance">
+          <span className="hall-entrance" aria-hidden="true">
+            Entrance
+          </span>
+          {rows.map((rowIds, rowIndex) => (
+            <div className="floor-row" key={rowIndex}>
+              {rowIds.map((tableId) => (
+                <div className="floor-cell" key={tableId}>
+                  <h3>Table :{tableId}</h3>
+                  <Tableset
+                    tableId={tableId}
+                    liveView={liveView}
+                    onOccupiedClick={setLiveView}
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

@@ -20,7 +20,7 @@
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
-  gap: 45px;
+  gap: 24px;
 }
 
 .floor-header {
@@ -45,6 +45,47 @@
   font-weight: 500;
   line-height: 1.2;
   color: var(--text-h);
+}
+
+/* Outer hall wall — same 1px border as table cells */
+.hall-outline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 45px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px 16px 24px;
+  border: 1px solid var(--border);
+}
+
+/* Break top border for entrance (left, slightly toward center) */
+.hall-outline::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 48px;
+  width: 88px;
+  height: 3px;
+  background: var(--bg);
+  z-index: 2;
+}
+
+.hall-entrance {
+  position: absolute;
+  top: -11px;
+  left: 56px;
+  z-index: 3;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .floor-row {
@@ -166,6 +207,30 @@
   color: #fff;
 }
 
+.message-button {
+  background-color: transparent;
+  color: var(--accent);
+  padding: 7px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.message-button:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.message-button:active {
+  background: var(--accent);
+  color: #fff;
+}
+
 @media (max-width: 1100px) {
   .floor-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -181,8 +246,19 @@
 }
 
 @media (max-width: 720px) {
-  .floor {
+  .hall-outline {
     gap: 28px;
+    padding: 24px 10px 18px;
+  }
+
+  .hall-outline::before {
+    left: 28px;
+    width: 72px;
+  }
+
+  .hall-entrance {
+    left: 34px;
+    font-size: 10px;
   }
 
   .floor-row {
@@ -212,6 +288,7 @@
 
   .performance-button,
   .staff-list-button,
+  .message-button,
   .logout-button {
     flex: 1 1 auto;
     text-align: center;
@@ -219,6 +296,15 @@
 }
 
 @media (max-width: 420px) {
+  .hall-outline::before {
+    left: 20px;
+    width: 64px;
+  }
+
+  .hall-entrance {
+    left: 24px;
+  }
+
   .floor-row {
     grid-template-columns: 1fr;
   }
