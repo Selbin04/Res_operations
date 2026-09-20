@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
+
+.stafflist-page {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  min-height: calc(100svh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 24px 8px;
+  box-sizing: border-box;
+  font-family: 'Manrope', var(--sans);
+  color: var(--text-h);
+}
+
+.stafflist-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+}
+
+.stafflist-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+}
+
+.stafflist-panel {
+  width: 100%;
+  padding: 36px 32px 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  animation: stafflist-rise 0.55s ease both;
+}
+
+.stafflist-brand {
+  margin: 0 0 18px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-h);
+}
+
+.stafflist-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-h);
+}
+
+.stafflist-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.stafflist-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stafflist-meta-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-h);
+  background: color-mix(in srgb, var(--border) 35%, transparent);
+}
+
+.stafflist-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.stafflist-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.stafflist-table th,
+.stafflist-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.stafflist-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: color-mix(in srgb, var(--border) 25%, transparent);
+}
+
+.stafflist-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.stafflist-table td {
+  color: var(--text-h);
+}
+
+.stafflist-role {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-h);
+  background: color-mix(in srgb, #e81212 12%, transparent);
+}
+
+.stafflist-report-btn {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: #e81212;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.stafflist-report-btn:hover {
+  background: #e40d0db7;
+  color: #fffbfb;
+  border-color: #0c0c0c;
+}
+
+.stafflist-report-btn:active {
+  background: #0b0b0b;
+  color: #fff;
+}
+
+.stafflist-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.stafflist-remove-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.stafflist-remove-btn:hover {
+  border-color: var(--text-h);
+  background: color-mix(in srgb, var(--border) 35%, transparent);
+}
+
+.stafflist-remove-btn:active {
+  background: var(--text-h);
+  color: var(--bg);
+}
+
+.stafflist-empty,
+.stafflist-error {
+  margin: 0 0 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.stafflist-empty {
+  color: var(--text);
+}
+
+.stafflist-error {
+  color: #e81212;
+  border-color: color-mix(in srgb, #e81212 40%, var(--border));
+}
+
+.stafflist-footer {
+  margin: 22px 0 0;
+  font-size: 0.92rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.stafflist-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stafflist-footer a:hover {
+  text-decoration: underline;
+}
+
+@keyframes stafflist-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .stafflist-panel {
+    padding: 28px 20px 22px;
+  }
+
+  .stafflist-table th,
+  .stafflist-table td {
+    padding: 10px 12px;
+  }
+}

@@ -8,8 +8,9 @@ import Loginroute from './Loginroute.jsx';
 import { OccupiedProvider } from './OccupiedContext.jsx';
 import { AuthProvider } from './AuthContext.jsx';
 import Performance from './pages/Performance.jsx';
-import Login from './Login.jsx';  
+import Login from './login.jsx';  
 import Register from './Register.jsx';
+import StaffList from './pages/StaffList.jsx';
 const App = () => {
   return (
     <AuthProvider>
@@ -75,6 +76,7 @@ const App = () => {
             />
             
             <Route path="/register" element={<Register />} />
+            <Route path="/staff-list" element={<StaffList />} />
           </Routes>
         </div>
       </OccupiedProvider>

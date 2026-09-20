@@ -4,6 +4,36 @@ import pool from '../models/postgres.js'
 
 const usersRoutes = Router()
 
+usersRoutes.get('/staff-list', async (req, res) => {
+  try {
+    const result = await pool.query('SELECT id, username, role FROM users WHERE role = $1 OR role = $2', ['Staff', 'Manager'])
+    return res.status(200).json({ success: true, users: result.rows })
+  } catch (error) {
+    console.error(error)
+    return res.status(500).json({ success: false, message: error.message })
+  }
+})
+
+usersRoutes.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params
+    const result = await pool.query(
+      `DELETE FROM users WHERE id = $1 AND role = $2 RETURNING id, username`,
+      [id, 'Staff']
+    )
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Staff user not found' })
+    }
+
+    return res.status(200).json({ success: true, message: 'Staff removed', user: result.rows[0] })
+  } catch (error) {
+    console.error(error)
+    return res.status(500).json({ success: false, message: error.message })
+  }
+})
+
+
 // Login: find user and check password (do NOT insert here)
 usersRoutes.post('/login', async (req, res) => {
   try {
