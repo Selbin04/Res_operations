@@ -29,7 +29,7 @@ const App = () => {
             <Route
               path="/performance"
               element={
-                <Loginroute>
+                <Loginroute roles={['Owner', 'Manager', 'Admin']}>
                   <Performance />
                 </Loginroute>
               }
@@ -76,7 +76,14 @@ const App = () => {
             />
             
             <Route path="/register" element={<Register />} />
-            <Route path="/staff-list" element={<StaffList />} />
+            <Route
+              path="/staff-list"
+              element={
+                <Loginroute roles={['Owner', 'Manager', 'Admin']}>
+                  <StaffList />
+                </Loginroute>
+              }
+            />
           </Routes>
         </div>
       </OccupiedProvider>

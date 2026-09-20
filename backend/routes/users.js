@@ -81,7 +81,6 @@ usersRoutes.post('/login', async (req, res) => {
 
 const ALLOWED_ROLES = [ 'Staff', 'Manager', 'Owner', 'Admin' ]
 
-// Register: create user with argon2 hashed password
 usersRoutes.post('/register', async (req, res) => {
   try {
     const { username, password, role } = req.body

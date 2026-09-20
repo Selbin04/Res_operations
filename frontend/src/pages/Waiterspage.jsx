@@ -1,11 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import './Waiterspage.css'
 import axios from 'axios'
 
 const Waiterspage = () => {
   const { tableId, chairId } = useParams()
-  const navigate = useNavigate()
   const [items, setItems] = useState([])
   const [item, setItem] = useState('')
   const [quantity, setQuantity] = useState(1)
@@ -73,12 +72,8 @@ const Waiterspage = () => {
     try {
       await pushOrder()
       resetFields()
-      showMessage('Order successful', 'success')
-      if (tableId && chairId) {
-      navigate('/')
-    }else{
-      //navigate(`/tableset/${tableId}`)
-    }
+      showMessage('Order successful — add another item or go back', 'success')
+      
     } catch (error) {
       console.error('Error pushing order:', error)
       showMessage('Order failed', 'error')

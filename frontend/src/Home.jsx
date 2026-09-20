@@ -41,7 +41,7 @@ const Home = () => {
           </div>
 
           <div className='home-actions'>
-            {(role === 'Owner' || role === 'Manager') && (
+            {(role === 'Owner' || role === 'Manager' || role === 'Admin') && (
               <>
                 <button className='performance-button' onClick={handlePerformance}>
                   Performance

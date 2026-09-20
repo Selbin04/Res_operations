@@ -27,14 +27,12 @@ const StaffList = () => {
       })
   }, [])
 
+  let length = users.length
   if (role === "Manager") {
     length = users.filter((user) => user.role === "Staff").length
-  } else if (role === "Owner") {
+  } else if (role === "Owner" || role === "Admin") {
     length = users.filter((user) => user.role === "Manager" || user.role === "Staff" || user.role === "Admin").length
-  } else {
-    length = users.length
   }
-  
 
   const handleReport = (user) => {
  // Wire this to a report page/API when ready
@@ -95,7 +93,7 @@ const StaffList = () => {
       return user.role === "Staff";
     }
 
-    if (role === "Owner") {
+    if (role === "Owner" || role === "Admin") {
       return user.role === "Manager" || user.role === "Staff" || user.role === "Admin";
     }
 

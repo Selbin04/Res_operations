@@ -26,8 +26,11 @@ ordersRoutes.post('/', async (req, res) => {
 
 ordersRoutes.get('/occupied-chairs', async (req, res) => {
   try {
+    // Return every open order (not one row per chair), so multiple items on
+    // the same chair all show up in live updates.
     const result = await pool.query(
-      `SELECT DISTINCT ON (table_id, chair_id)
+      `SELECT
+         id,
          table_id,
          chair_id,
          estimated_finish_time,
@@ -38,7 +41,7 @@ ordersRoutes.get('/occupied-chairs', async (req, res) => {
        WHERE occupied = true
          AND table_id IS NOT NULL
          AND chair_id IS NOT NULL
-       ORDER BY table_id, chair_id, id DESC`
+       ORDER BY table_id, chair_id, id ASC`
     )
     res.json(result.rows)
   } catch (error) {
