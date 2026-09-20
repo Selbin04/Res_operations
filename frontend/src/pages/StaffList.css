@@ -243,12 +243,37 @@
 }
 
 @media (max-width: 480px) {
+  .stafflist-page {
+    width: min(100%, 560px);
+    padding: 16px 6px;
+    place-items: start center;
+  }
+
   .stafflist-panel {
-    padding: 28px 20px 22px;
+    padding: 28px 16px 22px;
   }
 
   .stafflist-table th,
   .stafflist-table td {
-    padding: 10px 12px;
+    padding: 10px 8px;
+    font-size: 0.88rem;
+  }
+
+  .stafflist-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .stafflist-report-btn,
+  .stafflist-remove-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .stafflist-table th:first-child,
+  .stafflist-table td:first-child {
+    display: none;
   }
 }

@@ -75,8 +75,32 @@
   transform: rotate(90deg);
 }
 
-.table-slot:hover .table {
-  transform: scale(1.1);
+@media (hover: hover) and (pointer: fine) {
+  .table-slot:hover .table {
+    transform: scale(1.1);
+  }
+
+  .chair-slot:hover .chair {
+    transform: scale(1.1);
+  }
+
+  .chair-slot.chair-left:hover .chair {
+    transform: rotate(-90deg) scale(1.1);
+  }
+
+  .chair-slot.chair-right:hover .chair {
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  .chair-slot.chair-bottom:hover .chair {
+    transform: rotate(-180deg) scale(1.1);
+  }
+
+  .table-slot:hover .hover-tooltip,
+  .chair-slot:hover .hover-tooltip {
+    opacity: 1;
+    transition-delay: 1s;
+  }
 }
 
 .table-slot.occupied {
@@ -88,10 +112,6 @@
   opacity: 0.7;
 }
 
-.chair-slot:hover .chair {
-  transform: scale(1.1);
-}
-
 .chair-slot.occupied {
   cursor: pointer;
 }
@@ -99,18 +119,6 @@
 .chair-slot.occupied .chair {
   filter: grayscale(1) brightness(0.85);
   opacity: 0.7;
-}
-
-.chair-slot.chair-left:hover .chair {
-  transform: rotate(-90deg) scale(1.1);
-}
-
-.chair-slot.chair-right:hover .chair {
-  transform: rotate(90deg) scale(1.1);
-}
-
-.chair-slot.chair-bottom:hover .chair {
-  transform: rotate(-180deg) scale(1.1);
 }
 
 .hover-tooltip {
@@ -134,12 +142,6 @@
   transition-delay: 0s;
 }
 
-.table-slot:hover .hover-tooltip,
-.chair-slot:hover .hover-tooltip {
-  opacity: 1;
-  transition-delay: 1s;
-}
-
 .table-set.live-open {
   z-index: 30;
 }
@@ -147,7 +149,7 @@
 .live-panel {
   position: absolute;
   z-index: 40;
-  width: 220px;
+  width: min(220px, 70vw);
   box-sizing: border-box;
   background: var(--bg);
   border: 1px solid var(--border);
@@ -179,4 +181,25 @@
 .live-panel-chair-right {
   left: calc(100% + 8px);
   top: 38.89%;
+}
+
+@media (max-width: 720px) {
+  .table-set {
+    max-width: 150px;
+  }
+
+  .live-panel {
+    left: 50% !important;
+    right: auto;
+    top: calc(100% + 8px) !important;
+    bottom: auto !important;
+    transform: translateX(-50%);
+    width: min(240px, 85vw);
+  }
+}
+
+@media (max-width: 420px) {
+  .table-set {
+    max-width: 170px;
+  }
 }

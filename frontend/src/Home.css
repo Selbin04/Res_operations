@@ -1,7 +1,7 @@
 .home-layout {
   position: relative;
   width: 100%;
-  padding-top: 17px;
+  padding-top: 10px;
 }
 
 .live-backdrop {
@@ -20,10 +20,26 @@
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
-  gap: 50px;
+  gap: 45px;
 }
 
-.floor h3 {
+.floor-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
+
+.floor-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.floor h3,
+.floor-heading h3 {
   margin: 0;
   font-size: 14px;
   font-weight: 500;
@@ -34,6 +50,7 @@
 .floor-row {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px 0;
   overflow: visible;
 }
 
@@ -49,10 +66,11 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: left;
+  align-items: flex-start;
   gap: 4px;
-  padding-left: 40px;
+  padding: 0 12px 0 24px;
   overflow: visible;
+  min-width: 0;
 }
 
 .floor-cell h3 {
@@ -72,14 +90,12 @@
 }
 
 .home-actions {
-  position: absolute;
-  top: -10px;
-  right: 0;
-  z-index: 30;
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  z-index: 30;
 }
 
 .performance-button,
@@ -124,4 +140,99 @@
 .staff-list-button:active {
   background-color: var(--text-h);
   color: var(--bg);
+}
+
+.logout-button {
+  background-color: transparent;
+  color: var(--text-h);
+  padding: 7px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.logout-button:hover {
+  border-color: #e81212;
+  color: #e81212;
+  background-color: color-mix(in srgb, #e81212 12%, transparent);
+}
+
+.logout-button:active {
+  background-color: #e81212;
+  color: #fff;
+}
+
+@media (max-width: 1100px) {
+  .floor-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .floor-cell:nth-child(3n) {
+    border-right: none;
+  }
+
+  .floor-cell:not(:nth-child(3n)) {
+    border-right: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 720px) {
+  .floor {
+    gap: 28px;
+  }
+
+  .floor-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .floor-cell {
+    padding: 8px 10px;
+    align-items: center;
+  }
+
+  .floor-cell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .floor-cell:not(:nth-child(2n)) {
+    border-right: 1px solid var(--border);
+  }
+
+  .floor-cell h3 {
+    font-size: 13px;
+  }
+
+  .home-actions {
+    width: 100%;
+  }
+
+  .performance-button,
+  .staff-list-button,
+  .logout-button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .floor-row {
+    grid-template-columns: 1fr;
+  }
+
+  .floor-cell,
+  .floor-cell:not(:last-child),
+  .floor-cell:not(:nth-child(2n)),
+  .floor-cell:not(:nth-child(3n)) {
+    border-right: none;
+  }
+
+  .floor-cell:not(:last-child) {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
 }

@@ -6,7 +6,7 @@ const usersRoutes = Router()
 
 usersRoutes.get('/staff-list', async (req, res) => {
   try {
-    const result = await pool.query('SELECT id, username, role FROM users WHERE role = $1 OR role = $2', ['Staff', 'Manager'])
+    const result = await pool.query('SELECT id, username, role FROM users WHERE role = $1 OR role = $2 OR role = $3', ['Staff', 'Manager', 'Admin'])
     return res.status(200).json({ success: true, users: result.rows })
   } catch (error) {
     console.error(error)
@@ -18,15 +18,17 @@ usersRoutes.delete('/:id', async (req, res) => {
   try {
     const { id } = req.params
     const result = await pool.query(
-      `DELETE FROM users WHERE id = $1 AND role = $2 RETURNING id, username`,
-      [id, 'Staff']
+      `DELETE FROM users
+       WHERE id = $1 AND role IN ('Staff', 'Manager')
+       RETURNING id, username, role`,
+      [id]
     )
 
     if (result.rowCount === 0) {
-      return res.status(404).json({ success: false, message: 'Staff user not found' })
+      return res.status(404).json({ success: false, message: 'User not found' })
     }
 
-    return res.status(200).json({ success: true, message: 'Staff removed', user: result.rows[0] })
+    return res.status(200).json({ success: true, message: 'User removed', user: result.rows[0] })
   } catch (error) {
     console.error(error)
     return res.status(500).json({ success: false, message: error.message })

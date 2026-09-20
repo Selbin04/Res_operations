@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom'
 import { AuthContext } from './AuthContext.jsx'
 const Home = () => {
   const navigate = useNavigate()
-  const { role } = useContext(AuthContext)
+  const { role, setUser, setRole } = useContext(AuthContext)
   const rows = [
     [1, 2, 3, 4, 5, 7],
     [8, 9, 10, 11, 12, 13],
@@ -16,6 +16,11 @@ const Home = () => {
   }
   const handleStaffList = () => {
     navigate('/staff-list')
+  }
+  const handleLogout = () => {
+    setUser(null)
+    setRole(null)
+    navigate('/login')
   }
 
   return (
@@ -29,18 +34,33 @@ const Home = () => {
         />
       )}
       <div className='floor'>
-        <h3>Restaurant Hall Layout</h3>
-        
-        {(role === 'Owner' || role === 'Manager') && (
+        <div className='floor-header'>
+          <div className='floor-heading'>
+            <h3>Restaurant Hall Layout</h3>
+            <h3>You: {role}</h3>
+          </div>
+
           <div className='home-actions'>
-            <button className='performance-button' onClick={handlePerformance}>
-              Performance
-            </button>
-            <button className='staff-list-button' onClick={handleStaffList}>
-              Staff List
+            {(role === 'Owner' || role === 'Manager') && (
+              <>
+                <button className='performance-button' onClick={handlePerformance}>
+                  Performance
+                </button>
+                <button className='staff-list-button' onClick={handleStaffList}>
+                  Staff List
+                </button>
+              </>
+            )}
+            <button
+              type='button'
+              className='logout-button'
+              onClick={handleLogout}
+            >
+              Logout
             </button>
           </div>
-        )}
+        </div>
+
         {rows.map((rowIds, rowIndex) => (
           <div className='floor-row' key={rowIndex}>
             {rowIds.map((tableId) => (

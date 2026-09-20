@@ -191,7 +191,17 @@
 }
 
 @media (max-width: 480px) {
+  .login-page {
+    width: min(100%, 440px);
+    padding: 16px 6px;
+    min-height: calc(100svh - 40px);
+  }
+
   .login-panel {
-    padding: 28px 20px 22px;
+    padding: 28px 16px 22px;
+  }
+
+  .login-brand {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
   }
 }

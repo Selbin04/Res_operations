@@ -70,6 +70,18 @@ body {
   box-sizing: border-box;
 }
 
+@media (max-width: 720px) {
+  #root {
+    padding: 16px 12px 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  #root {
+    padding: 12px 10px 16px;
+  }
+}
+
 h1,
 h2 {
   font-family: var(--heading);

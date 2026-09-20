@@ -10,6 +10,7 @@ const StaffList = () => {
   const [error, setError] = useState('')
 
   const { role } = useContext(AuthContext)
+  
 
   useEffect(() => {
     axios
@@ -26,8 +27,17 @@ const StaffList = () => {
       })
   }, [])
 
+  if (role === "Manager") {
+    length = users.filter((user) => user.role === "Staff").length
+  } else if (role === "Owner") {
+    length = users.filter((user) => user.role === "Manager" || user.role === "Staff" || user.role === "Admin").length
+  } else {
+    length = users.length
+  }
+  
+
   const handleReport = (user) => {
-    // Wire this to a report page/API when ready
+ // Wire this to a report page/API when ready
     console.log('Report staff:', user)
   }
 
@@ -57,7 +67,7 @@ const StaffList = () => {
 
         <div className="stafflist-meta">
           <span className="stafflist-meta-chip">
-            {loading ? 'Loading…' : `${users.length} staff`}
+            {loading ? 'Loading…' : `${length} staff`}
           </span>
         </div>
 
@@ -100,15 +110,13 @@ const StaffList = () => {
                     </td>
                     <td>
                       <div className="stafflist-actions">
-                        <button
-                          type="button"
+                        <button  type="button"
                           className="stafflist-report-btn"
                           onClick={() => handleReport(user)}
                         >
                           Report
                         </button>
-                        <button
-                          type="button"
+                        <button type="button"
                           className="stafflist-remove-btn"
                           onClick={() => handleRemove(user)}
                         >
