@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import './Waiterspage.css'
 import axios from 'axios'
 
@@ -13,6 +13,8 @@ const Waiterspage = () => {
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('')
   const messageTimer = useRef(null)
+
+  const isChairOrder = Boolean(chairId)
 
   useEffect(() => {
     axios
@@ -64,110 +66,129 @@ const Waiterspage = () => {
     e.preventDefault()
 
     if (!item) {
-      showMessage('select any item', 'error')
+      showMessage('Select an item first', 'error')
       return
     }
 
     try {
       await pushOrder()
       resetFields()
-      showMessage('order succesfull', 'success')
+      showMessage('Order successful', 'success')
+      if (tableId && chairId) {
       navigate('/')
+    }else{
+      //navigate(`/tableset/${tableId}`)
+    }
     } catch (error) {
       console.error('Error pushing order:', error)
-      showMessage('order failed', 'error')
+      showMessage('Order failed', 'error')
     }
   }
 
   const changeerror = (max) => (e) => {
     const value = Number(e.target.value)
     if (value > max) {
-      showMessage('max value is 4', 'error')
+      showMessage('Max chair is 4', 'error')
       return
     }
     setSelectedChair(value)
   }
 
-  if (chairId) {
-    return (
-      <div className='waiterspage-chair'>
-        <h2>Chair order</h2>
-        <p>Table: {tableId}</p>
-        <p>Chair: {chairId}</p>
-        <form className='waiterspage-chair-order' onSubmit={handleSubmit}>
-          <label>Select items:</label>
-          <select value={item} onChange={handleItemChange}>
-            <option value=''>Select item</option>
-            {items.map((row) => (
-              <option key={row.id} value={row.item}>
-                {row.item}
-              </option>
-            ))}
-          </select>
-          <label>Select quantity:</label>
-          <input
-            type='number'
-            min='1'
-            max='10'
-            value={quantity}
-            onChange={(e) => setQuantity(Number(e.target.value))}
-          />
-          <label>Price:</label>
-          <p>{totalPrice}</p>
+  return (
+    <div className="waiters-page">
+      <div className="waiters-atmosphere" aria-hidden="true" />
 
-          <div className='waiterspage-chair-order-actions'>
-            <button type='submit' className='waiterspage-chair-order-button'>Add to order</button>
-            <button type='button' className='waiterspage-chair-order-button' onClick={resetFields}>Cancel</button>
+      <main className="waiters-panel">
+        
+        <h1 className="waiters-title">
+          {isChairOrder ? 'Chair order' : 'Table order'}
+        </h1>
+        <p className="waiters-subtitle">
+          {isChairOrder
+            ? 'Add items for this seat and send them to the kitchen.'
+            : 'Pick a chair at this table, then build the order.'}
+        </p>
+
+        <div className="waiters-meta">
+          <span className="waiters-meta-chip">Table {tableId}</span>
+          {isChairOrder && (
+            <span className="waiters-meta-chip">Chair {chairId}</span>
+          )}
+        </div>
+
+        <form className="waiters-form" onSubmit={handleSubmit}>
+          {!isChairOrder && (
+            <label className="waiters-field">
+              <span>Chair</span>
+              <input
+                type="number"
+                min="1"
+                max="4"
+                value={selectedChair}
+                onChange={changeerror(4)}
+                required
+              />
+            </label>
+          )}
+
+          <label className="waiters-field">
+            <span>Item</span>
+            <select
+              className="waiters-select"
+              value={item}
+              onChange={handleItemChange}
+              required
+            >
+              <option value="">Select item</option>
+              {items.map((row) => (
+                <option key={row.id} value={row.item}>
+                  {row.item}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="waiters-field">
+            <span>Quantity</span>
+            <input
+              type="number"
+              min="1"
+              max="10"
+              value={quantity}
+              onChange={(e) => setQuantity(Number(e.target.value))}
+              required
+            />
+          </label>
+
+          <div className="waiters-price">
+            <span>Total</span>
+            <strong>₹{totalPrice}</strong>
           </div>
+
+          <div className="waiters-actions">
+            <button type="submit" className="waiters-submit">
+              Add to order
+            </button>
+            <button
+              type="button"
+              className="waiters-cancel"
+              onClick={resetFields}
+            >
+              Clear
+            </button>
+          </div>
+
           {message && (
-            <p className={`waiterspage-chair-order-${messageType}`}>{message}</p>
+            <p className={`waiters-message waiters-message-${messageType}`}>
+              {message}
+            </p>
           )}
         </form>
-      </div>
-    )
-  }
 
-  return (
-    <div>
-      <h2>Table order</h2>
-      <p>Table: {tableId}</p>
-      <form className='waiterspage-chair-order' onSubmit={handleSubmit}>
-        <label>Select chair:</label>
-        <input
-          type='number'
-          min='1'
-          max='4'
-          value={selectedChair}
-          onChange={changeerror(4)}
-        />
-        <label>Select items:</label>
-        <select value={item} onChange={handleItemChange}>
-          <option value=''>Select item</option>
-          {items.map((row) => (
-            <option key={row.id} value={row.item}>
-              {row.item}
-            </option>
-          ))}
-        </select>
-        <label>Select quantity:</label>
-        <input
-          type='number'
-          min='1'
-          max='10'
-          value={quantity}
-          onChange={(e) => setQuantity(Number(e.target.value))}
-        />
-        <label>Price:</label>
-        <p>{totalPrice}</p>
-
-        <div className='waiterspage-chair-order-actions'>
-          <button type='submit' className='waiterspage-chair-order-button'>Add to order</button>
-          <button type='button' className='waiterspage-chair-order-button' onClick={resetFields}>Cancel</button>
-        </div>
-        {message && (
-          <p className={`waiterspage-chair-order-${messageType}`}>{message}</p>
-        )}
-      </form>
+        <p className="waiters-footer">
+          <Link to="/">Back to floor</Link>
+        </p>
+      </main>
     </div>
   )
 }

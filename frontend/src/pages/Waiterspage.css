@@ -1,67 +1,275 @@
-.waiterspage-chair-order {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  justify-items: center;
-  gap: 10px;
-  padding-top: 50px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap');
 
-.waiterspage-chair-order select,
-.waiterspage-chair-order input {
-  width: 40ch;
-  max-width: 100%;
+.waiters-page {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 440px);
+  margin: 0 auto;
+  min-height: calc(100svh - 60px);
+  display: grid;
+  place-items: center;
+  padding: 24px 8px;
   box-sizing: border-box;
+  font-family: 'Manrope', var(--sans);
+  color: var(--text-h);
 }
 
-.waiterspage-chair-order-form {
+.waiters-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg);
+}
+
+.waiters-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border) 80%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+}
+
+.waiters-panel {
+  width: 100%;
+  padding: 36px 32px 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  box-shadow: var(--shadow);
+  animation: waiters-rise 0.55s ease both;
+}
+
+.waiters-brand {
+  margin: 0 0 18px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--text-h);
+}
+
+.waiters-title {
+  margin: 0 0 8px;
+  font-family: 'Manrope', var(--sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-h);
+}
+
+.waiters-subtitle {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.waiters-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.waiters-meta-chip {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-h);
+  background: color-mix(in srgb, var(--border) 35%, transparent);
+}
+
+.waiters-form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-.waiterspage-chair-order-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  gap: 16px;
 }
 
-.waiterspage-chair-order-button {
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background-color: #000;
-  color: #fff;
-  padding: 10px 20px;
+.waiters-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.waiters-field span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.waiters-field input,
+.waiters-field .waiters-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  border: none;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.waiters-field .waiters-select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text) 50%),
+    linear-gradient(135deg, var(--text) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 2px), calc(100% - 12px) calc(50% + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 36px;
   cursor: pointer;
 }
-.waiterspage-chair-order-button:hover {
-  background-color: #fff;
-  color: #000;
-  border: 1px solid #000;
+
+.waiters-field .waiters-select option {
+  color: var(--text-h);
+  background: var(--bg);
 }
-.waiterspage-chair-order-button:active {
-  background-color: #000;
+
+.waiters-field input:focus,
+.waiters-field .waiters-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.waiters-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 0 2px;
+  border-top: 1px solid var(--border);
+}
+
+.waiters-price span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.waiters-price strong {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.waiters-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.waiters-submit,
+.waiters-cancel {
+  padding: 13px 16px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.waiters-submit {
+  border: none;
+  background: #e81212;
   color: #fff;
 }
-.waiterspage-chair-order-button:focus {
-  outline: none;
+
+.waiters-submit:hover {
+  background: #e40d0db7;
+  color: #fffbfb;
+  border: 1px solid #0c0c0c;
 }
 
-.waiterspage-chair-order-success {
-  margin: 0;
-  color: #0a7a32;
-  font-weight: 500;
+.waiters-submit:active {
+  background: #0b0b0b;
+  color: #fff;
+  transform: translateY(1px);
 }
 
-.waiterspage-chair-order-error {
+.waiters-cancel {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+}
+
+.waiters-cancel:hover {
+  border-color: var(--text-h);
+}
+
+.waiters-cancel:active {
+  transform: translateY(1px);
+}
+
+.waiters-message {
   margin: 0;
-  color: red;
-  font-weight: 500;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.waiters-message-success {
+  color: #3dd68c;
+}
+
+.waiters-message-error {
+  color: #e81212;
+}
+
+.waiters-footer {
+  margin: 22px 0 0;
+  font-size: 0.92rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.waiters-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.waiters-footer a:hover {
+  text-decoration: underline;
+}
+
+@keyframes waiters-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .waiters-panel {
+    padding: 28px 20px 22px;
+  }
+
+  .waiters-actions {
+    grid-template-columns: 1fr;
+  }
 }

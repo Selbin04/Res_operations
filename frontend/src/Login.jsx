@@ -5,7 +5,7 @@ import './login.css'
 import axios from 'axios'
 
 const Login = () => {
-  const { setUser } = useContext(AuthContext)
+  const { setUser, setRole } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -21,6 +21,7 @@ const Login = () => {
 
       if (res.data.success) {
         setUser(res.data.user)
+        setRole(res.data.user.role)
         navigate('/')
       } else {
         alert(res.data.message || 'Invalid username or password')
@@ -29,6 +30,7 @@ const Login = () => {
       alert(err.response?.data?.message || 'Login failed. Is the backend running?')
     }
   }
+
 
   return (
     <div className="login-page">

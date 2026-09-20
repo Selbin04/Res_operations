@@ -4,8 +4,15 @@ import { AuthContext } from './AuthContext.jsx'
 import './login.css'
 import axios from 'axios'
 
+const ROLES = [
+  { value: 'Staff', label: 'Staff' },
+  { value: 'Manager', label: 'Manager' },
+  { value: 'Owner', label: 'Owner' },
+  { value: 'Admin', label: 'Admin' },
+]
+
 const Register = () => {
-  const { setUser } = useContext(AuthContext)
+  const { setUser, setRole } = useContext(AuthContext)
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -13,6 +20,7 @@ const Register = () => {
     const username = e.target.username.value.trim()
     const password = e.target.password.value
     const confirmPassword = e.target.confirmPassword.value
+    const role = e.target.role.value
 
     if (password !== confirmPassword) {
       alert('Passwords do not match')
@@ -28,11 +36,13 @@ const Register = () => {
       const res = await axios.post('http://localhost:3001/api/users/register', {
         username,
         password,
+        role,
       })
 
       if (res.data.success) {
         setUser(res.data.user)
-        navigate('/')
+        setRole(res.data.user.role)
+        navigate('/login')
       } else {
         alert(res.data.message || 'Register failed')
       }
@@ -45,8 +55,8 @@ const Register = () => {
     <div className="login-page">
       <div className="login-atmosphere" aria-hidden="true" />
       <main className="login-panel">
-        <p className="login-brand">Res Operations</p>
-        <h1 className="login-title">Create staff account</h1>
+        
+        
         <p className="login-subtitle">
           Register to manage tables, place orders, and view live updates.
         </p>
@@ -61,6 +71,20 @@ const Register = () => {
               required
               minLength={3}
             />
+          </label>
+
+          <label className="login-field">
+            <span>Role</span>
+            <select name="role" className="login-select" required defaultValue="">
+              <option value="" disabled>
+                Select your role
+              </option>
+              {ROLES.map((r) => (
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
           </label>
 
           <label className="login-field">
