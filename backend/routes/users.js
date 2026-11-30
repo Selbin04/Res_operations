@@ -4,37 +4,20 @@ import pool from '../models/postgres.js'
 
 const usersRoutes = Router()
 
+const ALLOWED_ROLES = ['Staff', 'Manager', 'Owner', 'Admin']
+
 usersRoutes.get('/staff-list', async (req, res) => {
   try {
-    const result = await pool.query('SELECT id, username, role FROM users WHERE role = $1 OR role = $2 OR role = $3', ['Staff', 'Manager', 'Admin'])
+    const result = await pool.query(
+      'SELECT id, username, role FROM users WHERE role = $1 OR role = $2 OR role = $3',
+      ['Staff', 'Manager', 'Admin']
+    )
     return res.status(200).json({ success: true, users: result.rows })
   } catch (error) {
     console.error(error)
     return res.status(500).json({ success: false, message: error.message })
   }
 })
-
-usersRoutes.delete('/:id', async (req, res) => {
-  try {
-    const { id } = req.params
-    const result = await pool.query(
-      `DELETE FROM users
-       WHERE id = $1 AND role IN ('Staff', 'Manager')
-       RETURNING id, username, role`,
-      [id]
-    )
-
-    if (result.rowCount === 0) {
-      return res.status(404).json({ success: false, message: 'User not found' })
-    }
-
-    return res.status(200).json({ success: true, message: 'User removed', user: result.rows[0] })
-  } catch (error) {
-    console.error(error)
-    return res.status(500).json({ success: false, message: error.message })
-  }
-})
-
 
 // Login: find user and check password (do NOT insert here)
 usersRoutes.post('/login', async (req, res) => {
@@ -59,7 +42,8 @@ usersRoutes.post('/login', async (req, res) => {
     if (!user.password_hash || !String(user.password_hash).startsWith('$')) {
       return res.status(401).json({
         success: false,
-        message: 'This account has an old password. Register a new account (or delete this user in the DB) and try again.',
+        message:
+          'This account has an old password. Register a new account (or delete this user in the DB) and try again.',
       })
     }
 
@@ -79,8 +63,6 @@ usersRoutes.post('/login', async (req, res) => {
   }
 })
 
-const ALLOWED_ROLES = [ 'Staff', 'Manager', 'Owner', 'Admin' ]
-
 usersRoutes.post('/register', async (req, res) => {
   try {
     const { username, password, role } = req.body
@@ -90,7 +72,10 @@ usersRoutes.post('/register', async (req, res) => {
     }
 
     if (!role || !ALLOWED_ROLES.includes(role)) {
-      return res.status(400).json({ success: false, message: 'Valid role required (waiter, kitchen, manager)' })
+      return res.status(400).json({
+        success: false,
+        message: 'Valid role required (Staff, Manager, Owner, Admin)',
+      })
     }
 
     const passwordHash = await argon2.hash(password)
@@ -110,6 +95,32 @@ usersRoutes.post('/register', async (req, res) => {
     if (error.code === '23505') {
       return res.status(409).json({ success: false, message: 'Username already exists' })
     }
+    console.error(error)
+    return res.status(500).json({ success: false, message: error.message })
+  }
+})
+
+// Keep parameterized delete AFTER static paths like /login and /register
+usersRoutes.delete('/:id', async (req, res) => {
+  try {
+    const { id } = req.params
+    const result = await pool.query(
+      `DELETE FROM users
+       WHERE id = $1 AND role IN ('Staff', 'Manager')
+       RETURNING id, username, role`,
+      [id]
+    )
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'User not found' })
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: 'User removed',
+      user: result.rows[0],
+    })
+  } catch (error) {
     console.error(error)
     return res.status(500).json({ success: false, message: error.message })
   }

@@ -5,20 +5,24 @@ import { fileURLToPath } from 'url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(__dirname, '..')
 
-// Always load secrets from .env first
+const nodeEnv = process.env.NODE_ENV || 'development'
+const isProd = nodeEnv === 'prod' || nodeEnv === 'production'
+
+// Always try .env first (local). On Render, dashboard env vars already exist.
 dotenv.config({ path: path.join(root, '.env') })
 
-// Optional environment-specific overrides (e.g. .env.dev)
-if (process.env.NODE_ENV && process.env.NODE_ENV !== 'prod') {
+// Optional local overrides (e.g. .env.dev) — never override real production env
+if (!isProd) {
   dotenv.config({
-    path: path.join(root, `.env.${process.env.NODE_ENV}`),
+    path: path.join(root, `.env.${nodeEnv}`),
     override: true,
   })
-  console.log(`Loaded .env and .env.${process.env.NODE_ENV}`)
-  console.log(`NODE_ENV: ${process.env.NODE_ENV}`)
+  console.log(`Loaded .env and .env.${nodeEnv}`)
+  console.log(`NODE_ENV: ${nodeEnv}`)
 } else {
-  console.log('Loaded .env')
+  console.log(`Running in production (NODE_ENV=${nodeEnv})`)
 }
 
-export const PORT = process.env.PORT
+// Render injects PORT; local/dev falls back to 3001
+export const PORT = process.env.PORT || 3001
 export const DATABASE_URL = process.env.DATABASE_URL
