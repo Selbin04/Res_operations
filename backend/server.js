@@ -3,17 +3,27 @@ import { PORT } from './config/index.js'
 import router from './routes/routes.js'
 import cors from 'cors'
 
-const app = express();
+const app = express()
 
-app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:5174', 'http://localhost:3000'],
-}));
-app.use(express.json());
+const defaultOrigins = [
+  'http://localhost:5173',
+  'http://localhost:5174',
+  'http://localhost:3000',
+]
 
-app.use('/api', router);
+const corsOrigins = process.env.CORS_ORIGINS
+  ? process.env.CORS_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean)
+  : defaultOrigins
 
+app.use(
+  cors({
+    origin: corsOrigins,
+  })
+)
+app.use(express.json())
 
+app.use('/api', router)
 
-app.listen(PORT,() => {
-    console.log(`Server is running on port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`)
 })

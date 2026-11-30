@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import axios from 'axios'
 import './StaffList.css'
 import { AuthContext } from '../AuthContext.jsx'
+import { API_URL } from '../api.js'
 
 const StaffList = () => {
   const [users, setUsers] = useState([])
@@ -14,7 +15,7 @@ const StaffList = () => {
 
   useEffect(() => {
     axios
-      .get('http://localhost:3001/api/users/staff-list')
+      .get(`${API_URL}/api/users/staff-list`)
       .then((response) => {
         setUsers(response.data.users || [])
       })
@@ -49,7 +50,7 @@ const StaffList = () => {
     if (!confirmed) return
 
     try {
-      await axios.delete(`http://localhost:3001/api/users/${user.id}`)
+      await axios.delete(`${API_URL}/api/users/${user.id}`)
       setUsers((prev) => prev.filter((u) => u.id !== user.id))
     } catch (err) {
       console.error('Error removing staff:', err)

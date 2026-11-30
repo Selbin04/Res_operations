@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import axios from 'axios'
+import { API_URL } from './api.js'
 import './Tableset.css'
 import table from './assets/table.png'
 import chair from './assets/chair.png'
@@ -23,7 +24,7 @@ const Tableset = ({ tableId, liveView, onOccupiedClick }) => {
 
   const loadOccupied = () => {
     axios
-      .get('http://localhost:3001/api/orders/occupied-chairs')
+      .get(`${API_URL}/api/orders/occupied-chairs`)
       .then((response) => {
         setOccupiedChairs(Array.isArray(response.data) ? response.data : [])
       })

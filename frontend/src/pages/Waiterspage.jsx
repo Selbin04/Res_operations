@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import './Waiterspage.css'
 import axios from 'axios'
+import { API_URL } from '../api.js'
 
 const Waiterspage = () => {
   const { tableId, chairId } = useParams()
@@ -17,7 +18,7 @@ const Waiterspage = () => {
 
   useEffect(() => {
     axios
-      .get('http://localhost:3001/api/items')
+      .get(`${API_URL}/api/items`)
       .then((response) => {
         setItems(response.data)
       })
@@ -31,7 +32,7 @@ const Waiterspage = () => {
   const totalPrice = item ? unitPrice * quantity : 0
 
   const pushOrder = () =>
-    axios.post('http://localhost:3001/api/orders', {
+    axios.post(`${API_URL}/api/orders`, {
       tableId,
       chairId: chairId || selectedChair,
       item,

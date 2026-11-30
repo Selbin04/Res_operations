@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import axios from 'axios'
 import './Performance.css'
+import { API_URL } from '../api.js'
 
 const formatMoney = (value) => `₹${Number(value || 0).toFixed(2)}`
 
@@ -21,7 +22,7 @@ const Performance = () => {
 
   useEffect(() => {
     axios
-      .get('http://localhost:3001/api/performance')
+      .get(`${API_URL}/api/performance`)
       .then((res) => {
         if (!res.data.success) return
         const d = res.data

@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { AuthContext } from './AuthContext.jsx'
 import './login.css'
 import axios from 'axios'
+import { API_URL } from './api.js'
 
 const Login = () => {
   const { setUser, setRole } = useContext(AuthContext)
@@ -14,7 +15,7 @@ const Login = () => {
     const password = e.target.password.value
 
     try {
-      const res = await axios.post('http://localhost:3001/api/users/login', {
+      const res = await axios.post(`${API_URL}/api/users/login`, {
         username,
         password,
       })

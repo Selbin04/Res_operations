@@ -4,17 +4,21 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const envName = process.env.NODE_ENV && process.env.NODE_ENV !== 'prod'
-  ? `.env.${process.env.NODE_ENV}`
-  : '.env'
+const root = path.resolve(__dirname, '..')
 
-dotenv.config({ path: path.resolve(__dirname, '..', envName) })
-dotenv.config({ path: path.resolve(__dirname, '..', '.env.dev') })
+// Ensure .env is loaded even if this module is imported before config/
+dotenv.config({ path: path.join(root, '.env') })
+if (process.env.NODE_ENV && process.env.NODE_ENV !== 'prod') {
+  dotenv.config({
+    path: path.join(root, `.env.${process.env.NODE_ENV}`),
+    override: true,
+  })
+}
 
 const connectionString = process.env.DATABASE_URL
 
 if (!connectionString) {
-  throw new Error('DATABASE_URL is not set. Add it to backend/.env.dev')
+  throw new Error('DATABASE_URL is not set. Add it to backend/.env')
 }
 
 const pool = new Pool({

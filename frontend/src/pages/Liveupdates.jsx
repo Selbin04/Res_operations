@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import axios from 'axios'
 import './Liveupdates.css'
+import { API_URL } from '../api.js'
 
 const formatFinishTime = (value) => {
   if (!value) return '-'
@@ -30,7 +31,7 @@ const Liveupdates = ({
     if (!tableId) return
 
     axios
-      .get('http://localhost:3001/api/orders/occupied-chairs')
+      .get(`${API_URL}/api/orders/occupied-chairs`)
       .then((response) => {
         const rows = Array.isArray(response.data) ? response.data : []
         const matched = rows.filter((row) => {
