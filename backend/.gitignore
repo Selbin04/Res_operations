@@ -1,0 +1,9 @@
+.env
+.env.dev
+.env.prod
+.env.*
+!.env.example
+db_backups/
+_inspect_local.js
+_verify_neon.js
+_check_*.js
